@@ -5,12 +5,13 @@ import { SuggestionService } from '../../../shared/suggestion.service';
 @Component({
   selector: 'app-listsuggestions',
   templateUrl: './listsuggestions.component.html',
-  styleUrl: './listsuggestions.component.css'
+  styleUrl: './listsuggestions.component.css',
+ // providers:[SuggestionService]
 })
 export class ListsuggestionsComponent {
 
   suggestions!: Suggestion[];
-  
+
   suggS = inject( SuggestionService);
 
 

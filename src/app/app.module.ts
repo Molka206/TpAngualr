@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
 import { NotfoundComponent } from './core/notfound/notfound.component';
 import { CardComponent } from './core/card/card.component';
 import { HomeComponent } from './core/home/home.component';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -25,7 +26,7 @@ import { HomeComponent } from './core/home/home.component';
     FormsModule,
   
   ],
-  providers: [],
+  providers: [provideHttpClient()],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
