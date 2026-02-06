@@ -1,0 +1,53 @@
+<!-- <p>list-suggestion works!</p> -->
+<h2>Liste des suggestions</h2>
+
+<!-- Barre de recherche (Two-way binding) -->
+<input
+  type="text"
+  placeholder="Rechercher par titre ou catégorie"
+  [(ngModel)]="searchText"
+/>
+
+<hr />
+
+<!-- Liste des suggestions -->
+<div *ngFor="let s of suggestions">
+
+  <!-- Filtrage -->
+  <div *ngIf="
+    s.title.toLowerCase().includes(searchText.toLowerCase()) ||
+    s.category.toLowerCase().includes(searchText.toLowerCase())
+  ">
+
+    <h3>{{ s.title }}</h3> <!-- Interpolation -->
+
+    <p>{{ s.description }}</p>
+    <p><strong>Catégorie :</strong> {{ s.category }}</p>
+    <p><strong>Date :</strong> {{ s.date | date }}</p>
+    <p><strong>Status :</strong> {{ s.status }}</p>
+    <p><strong>Likes :</strong> {{ s.nbLikes }}</p>
+
+    <!-- Boutons affichés seulement si pas refusée -->
+    <div *ngIf="s.status !== 'refusee'">
+      <button (click)="likeSuggestion(s)">
+        👍 Like
+      </button>
+
+      <button (click)="addToFavorites(s)">
+        ⭐ Ajouter aux favoris
+      </button>
+    </div>
+
+    <hr />
+  </div>
+
+</div>
+
+<!-- Liste des favoris -->
+<h2>Favoris</h2>
+
+<ul>
+  <li *ngFor="let f of favorites">
+    {{ f.title }}
+  </li>
+</ul>
