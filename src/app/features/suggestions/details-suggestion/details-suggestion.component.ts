@@ -24,7 +24,11 @@ ngOnInit(){
     this.route.queryParams.subscribe(data => this.options.push(data));
     console.log(this.options);
 
-  this.sugg = this.suggS.getSuggById(this.id);
+  //this.sugg = this.suggS.getSuggById(this.id);
+  this.suggS.getSuggById(this.id).subscribe(data => {
+  this.sugg = data;
+});
+
   }
   like(id: number): void {
     const suggestion = this.suggestions.find(s => s.id === id);

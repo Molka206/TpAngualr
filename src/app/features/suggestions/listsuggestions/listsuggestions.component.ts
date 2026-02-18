@@ -16,7 +16,11 @@ export class ListsuggestionsComponent {
 
 
   ngOnInit(){
-    this.suggestions= this.suggS.getAllsuggestions();
+    //this.suggestions= this.suggS.getAllsuggestions();
+    this.suggS.getAllsuggestions().subscribe(data => {
+  this.suggestions = data;
+});
+
   }
 searchTerm: string = '';
 

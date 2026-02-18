@@ -3,6 +3,8 @@ import { Suggestion } from '../models/suggestion';
 import { HttpClient } from '@angular/common/http';
 import { UrlCodec } from '@angular/common/upgrade';
 
+import { Observable } from 'rxjs';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -17,17 +19,22 @@ export class SuggestionService {
   //list!: Suggestion[]
   constructor() { }
 
-  getAllsuggestions(){
-    return this.http.get(this.URL);
-  }
+
+  
+
+  getAllsuggestions(): Observable<Suggestion[]> {
+  return this.http.get<Suggestion[]>('http://localhost:3000/suggestions');
+}
+
 
   addSugg(sugg:Suggestion){
     return this.http.post(this.URL, sugg);
   }
 
-  getSuggById(id: number){
-   return this.http.get(`${this.URL}/${id}`);
-  }
+  getSuggById(id: number): Observable<Suggestion> {
+  return this.http.get<Suggestion>(`http://localhost:3000/suggestions/${id}`);
+}
+
 
   deleteSugg(id: number){
     return this.http.delete(`${this.URL}/${id}`);
